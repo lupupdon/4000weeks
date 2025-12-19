@@ -1,0 +1,62 @@
+@import './styles/variables.scss';
+
+.app {
+  min-height: 100vh;
+  background-color: $bg-primary;
+  color: $text-primary;
+  font-family: $font-family;
+  padding: 0;
+  margin: 0;
+}
+
+.app__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.app__export {
+  display: flex;
+  justify-content: center;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.app__export-button {
+  background-color: $secondary-color;
+  color: white;
+  border: none;
+  border-radius: $border-radius-md;
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-size-base;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-fast;
+  
+  &:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app {
+    padding: 0;
+  }
+  
+  .app__content {
+    padding: 0 $spacing-md;
+  }
+}
+
+@media (max-width: 480px) {
+  .app__content {
+    padding: 0 $spacing-sm;
+  }
+}

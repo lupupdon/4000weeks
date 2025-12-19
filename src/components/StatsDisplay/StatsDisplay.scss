@@ -1,0 +1,230 @@
+@import '../../styles/variables.scss';
+
+.stats-display {
+  width: 100%;
+  padding: $spacing-lg;
+  background-color: $bg-primary;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-xl;
+  
+  &--empty {
+    text-align: center;
+    color: $text-secondary;
+    font-style: italic;
+    padding: $spacing-xl;
+  }
+}
+
+.stats-display__title {
+  font-size: 1.5rem;
+  color: $text-primary;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+}
+
+.stats-display__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats-card {
+  background-color: $bg-secondary;
+  border-radius: $border-radius-md;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  transition: all $transition-fast;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.stats-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  
+  &--lived {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: $primary-color;
+  }
+  
+  &--remaining {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: $secondary-color;
+  }
+  
+  &--progress {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: $accent-color;
+  }
+  
+  &--percentage {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: $milestone-color;
+  }
+  
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.stats-card__content {
+  flex: 1;
+}
+
+.stats-card__title {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin-bottom: $spacing-xs;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stats-card__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: $spacing-xs;
+  
+  &--large {
+    font-size: 2rem;
+  }
+  
+  &--small {
+    font-size: 1.25rem;
+  }
+}
+
+.stats-card__description {
+  font-size: $font-size-sm;
+  color: $text-light;
+}
+
+.stats-card__progress {
+  width: 100%;
+  height: 8px;
+  background-color: $bg-primary;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: $spacing-sm 0;
+}
+
+.stats-card__progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, $primary-color, #f97316);
+  border-radius: 4px;
+  transition: width $transition-normal ease-in-out;
+  animation: progressAnimation 1s ease-out;
+}
+
+@keyframes progressAnimation {
+  from {
+    width: 0;
+  }
+}
+
+.stats-card__circle-progress {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto $spacing-xs;
+  
+  @media (max-width: 480px) {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.stats-card__circle {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.stats-card__circle text {
+  font-size: 1rem;
+  font-weight: 700;
+  fill: $text-primary;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.stats-card__circle-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.stats-card__circle-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $text-primary;
+  
+  @media (max-width: 480px) {
+    font-size: 1rem;
+  }
+}
+
+.stats-display__reminder {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  text-align: center;
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+  }
+}
+
+.stats-display__reminder-icon {
+  color: $primary-color;
+  flex-shrink: 0;
+  
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.stats-display__reminder-text {
+  color: $text-secondary;
+  font-size: $font-size-sm;
+  margin: 0;
+  flex: 1;
+  font-style: italic;
+}

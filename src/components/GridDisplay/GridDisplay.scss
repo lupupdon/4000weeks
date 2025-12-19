@@ -1,0 +1,346 @@
+@import '../../styles/variables.scss';
+
+.week-grid-container {
+  width: 100%;
+  padding: $spacing-lg;
+  background-color: $bg-secondary;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-xl;
+  overflow-x: auto;
+}
+
+.week-grid-title {
+  font-size: 1.5rem;
+  color: $text-primary;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(64, minmax(8px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(8px, 1fr));
+  gap: 1px;
+  background-color: $border-color;
+  border-radius: $border-radius-sm;
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(32, minmax(6px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(6px, 1fr));
+    gap: 0.5px;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(24, minmax(5px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(5px, 1fr));
+  }
+}
+
+.week-grid__cell {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  transition: all $transition-fast;
+  cursor: pointer;
+  
+  @media (max-width: 768px) {
+    width: 8px;
+    height: 8px;
+  }
+  
+  @media (max-width: 480px) {
+    width: 6px;
+    height: 6px;
+  }
+  
+  &:hover {
+    transform: scale(1.2);
+    z-index: 10;
+    box-shadow: $shadow-md;
+  }
+  
+  // 生命周期阶段样式
+  &--stage-1 {
+    background-color: $stage1-color;
+  }
+  
+  &--stage-2 {
+    background-color: $stage2-color;
+  }
+  
+  &--stage-3 {
+    background-color: $stage3-color;
+  }
+  
+  // 周数状态样式
+  &--past {
+    background-color: $past-week-color;
+    opacity: 0.8;
+  }
+  
+  &--current {
+    background-color: $current-week-color;
+    opacity: 1;
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.5);
+  }
+  
+  &--future {
+    opacity: 0.6;
+  }
+  
+  // 有里程碑事件的样式
+  &--has-milestone {
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      background-color: $milestone-color;
+      border-radius: 50%;
+      opacity: 0.8;
+      
+      @media (max-width: 768px) {
+        width: 50%;
+        height: 50%;
+      }
+    }
+  }
+}
+
+.milestone-indicator {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 3px;
+  height: 3px;
+  background-color: $milestone-color;
+  border-radius: 50%;
+  
+  @media (max-width: 768px) {
+    width: 2px;
+    height: 2px;
+  }
+}
+
+.week-grid__tooltip {
+  position: fixed;
+  background-color: $bg-primary;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+  box-shadow: $shadow-lg;
+  z-index: 1000;
+  width: 250px;
+  pointer-events: none;
+  font-size: $font-size-sm;
+  transform: translateY(-50%);
+  
+  @media (max-width: 768px) {
+    width: 200px;
+    font-size: 0.75rem;
+    padding: $spacing-sm;
+  }
+}
+
+.week-grid__tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+  
+  h4 {
+    margin: 0;
+    font-size: $font-size-base;
+    color: $text-primary;
+  }
+}
+
+.week-grid__stage-badge {
+  padding: 2px 6px;
+  border-radius: $border-radius-sm;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $text-primary;
+  
+  &.stage-1 {
+    background-color: $stage1-color;
+  }
+  
+  &.stage-2 {
+    background-color: $stage2-color;
+  }
+  
+  &.stage-3 {
+    background-color: $stage3-color;
+  }
+}
+
+.week-grid__date-range {
+  margin: 0 0 $spacing-xs 0;
+  color: $text-secondary;
+  font-weight: 500;
+}
+
+.week-grid__stage-desc {
+  margin: 0 0 $spacing-sm 0;
+  color: $text-light;
+  font-size: 0.75rem;
+}
+
+.week-grid__milestones {
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1px solid $border-color;
+  
+  h5 {
+    margin: 0 0 $spacing-xs 0;
+    font-size: 0.875rem;
+    color: $text-primary;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.week-grid__milestone-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+  font-size: 0.75rem;
+  
+  .milestone-category {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: $spacing-xs;
+    
+    &.category-family {
+      background-color: $accent-color;
+    }
+    
+    &.category-career {
+      background-color: $secondary-color;
+    }
+    
+    &.category-health {
+      background-color: $primary-color;
+    }
+    
+    &.category-education {
+      background-color: $milestone-color;
+    }
+    
+    &.category-other {
+      background-color: $text-light;
+    }
+  }
+}
+
+.week-grid-legend {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-lg;
+  margin-top: $spacing-lg;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: $border-radius-sm;
+  
+  &.past {
+    background-color: $past-week-color;
+  }
+  
+  &.current {
+    background-color: $current-week-color;
+  }
+  
+  &.future {
+    background-color: $future-week-color;
+    opacity: 0.8;
+  }
+  
+  &.milestone {
+    background-color: $milestone-color;
+  }
+}
+
+.life-stages {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+  flex-wrap: wrap;
+}
+
+.life-stage {
+  flex: 1;
+  min-width: 200px;
+  padding: $spacing-lg;
+  background-color: $bg-primary;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  text-align: center;
+  transition: all $transition-fast;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+  
+  h3 {
+    margin: 0 0 $spacing-sm 0;
+    font-size: 1.125rem;
+    color: $text-primary;
+  }
+  
+  p {
+    margin: 0 0 $spacing-sm 0;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+  
+  &.stage-1 {
+    border-top: 3px solid $stage1-color;
+  }
+  
+  &.stage-2 {
+    border-top: 3px solid $stage2-color;
+  }
+  
+  &.stage-3 {
+    border-top: 3px solid $stage3-color;
+  }
+}
+
+.stage-percentage {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  background-color: $bg-secondary;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $primary-color;
+}

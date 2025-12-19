@@ -1,0 +1,122 @@
+@import '../../styles/variables.scss';
+
+.quote-display {
+  width: 100%;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, $primary-color 0%, #f97316 100%);
+  color: white;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  margin-bottom: $spacing-xl;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-lg;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.1"><circle cx="30" cy="30" r="1"/></g></g></svg>');
+    opacity: 0.3;
+  }
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.quote-display__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.quote-display__quote {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.quote-display__quote-icon {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+  
+  @media (max-width: 768px) {
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.quote-display__text {
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  
+  @media (max-width: 768px) {
+    font-size: 1rem;
+  }
+  
+  @media (max-width: 480px) {
+    font-size: 0.875rem;
+  }
+}
+
+.quote-display__author {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  
+  @media (max-width: 768px) {
+    text-align: center;
+    font-size: 0.875rem;
+  }
+}
+
+.quote-display__refresh {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-fast;
+  flex-shrink: 0;
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: rotate(180deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: rotate(180deg) scale(0.95);
+  }
+  
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
